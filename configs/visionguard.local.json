@@ -1,0 +1,36 @@
+{
+  "product_name": "VisionGuard QI",
+  "environment": "local",
+  "model_path": "models/edge/best.pt",
+  "database_path": "data/visionguard.db",
+  "report_dir": "reports/shift_reports",
+  "alert_image_dir": "reports/alert_frames",
+  "default_confidence": 0.45,
+  "defect_rate_threshold": 8.0,
+  "critical_defect_rate_threshold": 15.0,
+  "frame_skip": 1,
+  "line_id": "line-1",
+  "classes": [
+    "scratch",
+    "crack",
+    "foreign-object",
+    "misalignment",
+    "surface-contamination"
+  ],
+  "mqtt": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 1883,
+    "topic": "visionguard/detections"
+  },
+  "email": {
+    "enabled": false,
+    "smtp_host": "",
+    "smtp_port": 587,
+    "username": "",
+    "password": "",
+    "from_addr": "",
+    "to_addr": ""
+  }
+}
+

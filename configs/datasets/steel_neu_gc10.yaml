@@ -1,0 +1,21 @@
+path: C:/Users/Ajith/Documents/Codex/2026-05-21/we-are-starting-a-new-project/data/external/steel-surface-defect-detection-dataset/NEU-DET+GC10-DET
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: crazing
+  1: patches
+  2: inclusion
+  3: crease
+  4: water_spot
+  5: rolled_pit
+  6: silk_spot
+  7: crescent_gap
+  8: welding_line
+  9: punching_hole
+  10: oil_spot
+  11: pitted_surface
+  12: rolled-in_scale
+  13: scratches
+  14: waist_folding

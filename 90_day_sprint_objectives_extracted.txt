@@ -1,0 +1,1834 @@
+--- PAGE 1 ---
+90-Day Sprint
+ Complete Day-by-Day Objectives
+ Track A: Production Line Quality Inspector
+ Track B: AI Automation Agency for SMBs
+ Day 0 through Day 90 | Hyderabad, India
+ Target: Rs 15,00,000 in 90 days
+
+
+--- PAGE 2 ---
+Track A: Production Line Quality
+ Inspector
+ YOLOv8 | OpenCV | Streamlit | MQTT | Raspberry Pi 4 | Industrial Vision
+
+
+--- PAGE 3 ---
+Day
+0
+Day 0 — Pre-start
+ Pre-start
+Focus: Do this before Day 1 begins.
+1. Write ■15L goal on paper — stick it above your desk
+2. Delete Instagram/YouTube/Reels from phone — not mute, delete
+3. Tell 1 trusted person about your 90-day goal for accountability
+4. Write your WHY — what changes for your family when you succeed
+5. Confirm YOLOv8 + n8n setup from Day 1 still working
+ Phase 1: Core Build (Days 1–25)
+Day
+1
+YOLOv8 on industrial video
+ Phase 1
+Focus: See real detections on conveyer footage today.
+1. Install yt-dlp. Download 2 conveyer belt videos from YouTube
+2. Run yolov8n.pt on both videos. Screenshot best detection frames
+3. Observe what pretrained model detects vs misses — write notes
+4. Create GitHub repo: production-line-quality-inspector
+Day
+2
+Roboflow account + first labels
+ Phase 1
+Focus: Label 50 images today. Dataset building starts now.
+1. Create Roboflow account. Start new project: conveyer-defect-detection
+2. Collect 80 images: screenshots from videos + Google Images per defect class
+3. Label first 50 images with bounding boxes
+4. Define 4 defect classes: scratch, crack, foreign-object, misalignment
+Day
+3
+100 labeled images
+ Phase 1
+Focus: Reach 100 labels. Halfway to first training run.
+1. Label 50 more images — reach 100 total
+2. Ensure class balance: ~25 images per defect class
+3. Apply basic augmentations in Roboflow: flip, brightness, rotation
+4. Export dataset in YOLOv8 format
+
+
+--- PAGE 4 ---
+Day
+4
+First training run
+ Phase 1
+Focus: Run first custom training. Any result is a win.
+1. Run first YOLOv8 training: 100 images, 50 epochs, yolov8n.pt base
+2. Monitor training — understand mAP, precision, recall output
+3. Save results to runs/detect/train folder
+4. Note: first mAP will be 40-60% — this is expected and normal
+Day
+5
+Inference script working
+ Phase 1
+Focus: Run your custom trained model on a new image end-to-end.
+1. Write Python inference script: load best.pt, run on image, draw bounding boxes
+2. Test on 5 images not in training set — check predictions
+3. If mAP under 50%: collect 30 more images for worst class
+4. Commit all code to GitHub
+Day
+6
+Live webcam detection
+ Phase 1
+Focus: Real-time detection running on your laptop camera.
+1. Write live_detect.py: OpenCV VideoCapture → YOLOv8 inference → display with boxes
+2. Achieve at least 5 FPS on laptop (acceptable for demo purposes)
+3. Record a 30-second screen capture of live detection
+4. This becomes your first demo video — save it
+Day
+7
+Week 1 review
+ Phase 1
+Focus: Where is accuracy? What needs most work?
+1. Run full evaluation on 20 test images. Record mAP per class
+2. Identify worst-performing defect class — plan targeted image collection
+3. Push all code to GitHub with proper README
+4. Collect 30 more images for weakest class
+Day
+8
+200 labeled images
+ Phase 1
+Focus: First proper training dataset complete.
+1. Reach 200 total labeled images across all 4 classes
+2. Run second training: 200 images, 100 epochs
+
+
+--- PAGE 5 ---
+3. Target: mAP above 60% this run
+4. Apply Roboflow augmentations: mosaic, cutout, noise
+Day
+9
+OpenCV pipeline upgrade
+ Phase 1
+Focus: Detection pipeline handles video files, not just webcam.
+1. Upgrade inference to handle 3 input types: webcam, video file, image folder
+2. Add FPS display, defect counter, confidence score on bounding boxes
+3. Test on 3 different conveyer videos — document accuracy per video
+4. Commit upgraded pipeline to GitHub
+Day
+10
+Streamlit dashboard v1
+ Phase 1
+Focus: Build the visual dashboard that clients will see.
+1. Build Streamlit app: video feed + real-time defect bounding boxes + counter
+2. Add 4 metric cards: total detections, defects/min, top class, avg confidence
+3. Test dashboard with a conveyer video
+4. Screenshot dashboard for portfolio
+Day
+11
+Alert system
+ Phase 1
+Focus: Dashboard must alert when defect rate crosses threshold.
+1. Add alert: if defects/min exceeds threshold → red banner + sound alert
+2. Add threshold slider in Streamlit sidebar
+3. Log every alert to a CSV file with timestamp and defect type
+4. Test alert triggering manually with simulated data
+Day
+12
+Shift report export
+ Phase 1
+Focus: Clients need PDF reports per shift — build this today.
+1. Add Export Shift Report button to Streamlit dashboard
+2. Report contains: production time, total defects, defects by class, peak defect time
+3. Export as PDF using reportlab or fpdf2
+4. Test complete shift simulation: run video then export report
+Day
+13
+Dataset push to 300
+ Phase 1
+
+
+--- PAGE 6 ---
+Focus: More data = better model. Keep building.
+1. Reach 300 labeled images total
+2. Focus on real-world pharma/food packaging defect images
+3. Re-run training with 300 images, 150 epochs
+4. Target: mAP above 70%
+Day
+14
+Multi-camera support
+ Phase 1
+Focus: Industrial lines have multiple cameras — support this.
+1. Add multi-source mode: run inference on 2 video streams simultaneously
+2. Display both streams side by side in Streamlit dashboard
+3. Separate defect counters per stream/production line
+4. This is a key differentiator vs basic student projects
+Day
+15
+Phase 1 midpoint
+ Phase 1
+Focus: Dashboard + model working. Time to assess.
+1. Demo run: complete 15-minute simulation with dashboard + alerts + report export
+2. Record full 3-minute demo video of everything working end-to-end
+3. Check mAP on latest model — target 65-70% by now
+4. Write honest progress note: what is still weak?
+ MILESTONE: First full demo video recorded
+Day
+16
+MQTT integration
+ Phase 1
+Focus: Add industrial-grade messaging — makes system enterprise-ready.
+1. Install Mosquitto MQTT broker locally
+2. Write Python MQTT publisher: publish defect event as JSON on each detection
+3. Write subscriber script: receive events and log them
+4. This IoT integration is what competitors at student level will not have
+Day
+17
+RPi 4 deployment start
+ Phase 1
+Focus: Edge deployment begins — your hardware differentiator.
+1. Flash Raspberry Pi 4 with Ubuntu 22.04 server image
+2. Install Python 3.11 + Ultralytics YOLOv8n (nano — optimized for RPi)
+3. Run first inference on RPi — note FPS achieved
+
+
+--- PAGE 7 ---
+4. Target: 5+ FPS on RPi with yolov8n model
+Day
+18
+RPi live detection
+ Phase 1
+Focus: Live detection running on edge hardware.
+1. Connect USB camera to RPi. Run live_detect.py on RPi hardware
+2. Measure stable FPS — target 5-8 FPS for demo acceptability
+3. If FPS too low: try ONNX export of model for speed boost
+4. Document RPi hardware setup for client presentations
+Day
+19
+End-to-end on RPi
+ Phase 1
+Focus: Full system on edge: camera to detection to MQTT to alert.
+1. Run complete pipeline on RPi: camera → YOLOv8 → MQTT publish → remote alert
+2. Streamlit dashboard on laptop receives MQTT events from RPi
+3. This is the full industrial architecture — camera on line, dashboard in control room
+4. Record 4-minute end-to-end demo video
+Day
+20
+Model v3 — 400 images
+ Phase 1
+Focus: Bigger dataset, better model.
+1. Reach 400 labeled images across all classes
+2. Run training v3: 400 images, 200 epochs, yolov8s (small — more accurate)
+3. Target: mAP above 75%
+4. Compare v3 vs v2 on same test set — document improvement clearly
+Day
+21
+Pitch materials v1
+ Phase 1
+Focus: Your demo is strong enough to show. Build the pitch now.
+1. Create 1-page pitch document: problem, solution, your system, pricing, ROI estimate
+2. Add dashboard screenshot + RPi photo + demo video link
+3. Target industries listed: pharma packaging, auto parts, food processing
+4. Print 10 copies for factory visits this week
+Day
+22
+First factory visit prep
+ Phase 1
+Focus: Prepare everything to walk into a factory confidently.
+
+
+--- PAGE 8 ---
+1. Research 3 Patancheru/Bollaram companies — find plant manager on LinkedIn
+2. Prepare 2-minute verbal pitch — practice 5 times out loud, time yourself
+3. Charge laptop, print pitch docs, have RPi + USB cam ready in bag
+4. Tomorrow is the visit — everything must be ready tonight
+Day
+23
+First factory visit
+ Phase 1
+Focus: Walk in. Show the RPi demo. Leave the pitch doc.
+1. Visit 2 industrial companies in Patancheru or IDA Bollaram
+2. Show live RPi demo if allowed — otherwise use laptop demo
+3. Collect contact of decision maker even if they say call later
+4. Write detailed notes immediately after each visit — exact words they said
+Day
+24
+Post-visit improvements
+ Phase 1
+Focus: Fix what the factory manager questioned.
+1. Based on visit feedback: identify top 2 objections or questions raised
+2. Fix or improve those specific aspects of the system technically
+3. If they asked about specific defect type: add it to dataset immediately
+4. Update pitch doc with insights from real industry feedback
+Day
+25
+Phase 1 complete
+ Phase 1
+Focus: Core system done. Assess honestly before Phase 2.
+1. Phase 1 review: model accuracy, pipeline stability, demo quality
+2. mAP target: 70%+ by end of Phase 1 — check honestly
+3. GitHub: all code pushed, README complete, demo video linked
+4. Write 1-page honest assessment: what works, what Phase 2 must fix
+ MILESTONE: Phase 1 complete — core system built
+
+
+--- PAGE 9 ---
+Phase 2: Accuracy & Stability (Days 26–50)
+Day
+26
+500 image dataset
+ Phase 2
+Focus: Phase 2 goal: push accuracy to 85%+.
+1. Collect and label 100 more images — reach 500 total
+2. Focus on edge cases: partial defects, overlapping defects, low-light
+3. Run training v4: 500 images, 200 epochs, yolov8m (medium — more accurate)
+4. Target: mAP 78%+
+Day
+27
+Confidence calibration
+ Phase 2
+Focus: Model must not false-alarm. Tune threshold carefully.
+1. Test model at confidence thresholds: 0.3, 0.4, 0.5, 0.6
+2. Find threshold that minimizes false positives without missing real defects
+3. Add per-class threshold control to Streamlit sidebar
+4. Document optimal threshold settings for each defect type
+Day
+28
+Night-mode detection
+ Phase 2
+Focus: Factories run 24/7. Low-light detection must work.
+1. Collect 30 low-light/night-shift defect images
+2. Apply brightness augmentation in training dataset via Roboflow
+3. Test model performance in dim lighting conditions
+4. Add camera exposure control to RPi pipeline
+Day
+29
+Speed optimization
+ Phase 2
+Focus: 10+ FPS on RPi is the target for smooth demo.
+1. Profile inference pipeline — find the exact bottleneck
+2. Try ONNX export for RPi — benchmark speed improvement
+3. Target: 10 FPS stable on RPi with yolov8n ONNX
+4. Reduce frame skip if needed — process every 2nd frame for speed
+
+
+--- PAGE 10 ---
+Day
+30
+Month 1 complete
+ Phase 2
+Focus: First month milestone — where is accuracy?
+1. Run full accuracy benchmark: 50 test images across all 4 classes
+2. Generate confusion matrix — visualize and understand error patterns
+3. mAP should be 75%+ by now — check honestly
+4. Post LinkedIn update: 30 days of building a production line AI inspector
+ MILESTONE: Month 1 complete — accuracy check
+Day
+31
+New defect class: surface contamination
+ Phase 2
+Focus: Add 5th class — more value to pharma clients.
+1. Add 5th defect class: surface-contamination (oil, dirt on product surface)
+2. Collect 60 images of this contamination class
+3. Retrain full model with 5 classes — update all class references in code
+4. Pharmaceutical clients especially need this class — use in pitch
+Day
+32
+Database logging
+ Phase 2
+Focus: Store all detections in database — enterprise feature.
+1. Set up SQLite database to log all detections automatically
+2. Schema: id, timestamp, defect_class, confidence, image_path, line_id
+3. Write Python DB handler: insert on detection, query for reports
+4. Update Streamlit: show detection history table with filter
+Day
+33
+REST API layer
+ Phase 2
+Focus: Add API so other systems can query your detection data.
+1. Build FastAPI wrapper around detection system
+2. Endpoints: GET /status, GET /detections, POST /config
+3. This allows integration with factory ERP systems — huge value add
+4. Test all endpoints with curl commands. Document via FastAPI /docs
+Day
+34
+Second factory visit
+ Phase 2
+Focus: Second visit with improved system. Push for pilot.
+1. Visit 2 new companies with updated system and RPi demo
+
+
+--- PAGE 11 ---
+2. Show: RPi live + Streamlit dashboard + PDF report + API demo
+3. Push for 2-week paid pilot: ■50,000-75,000 framing
+4. Collect contact details from every person met
+Day
+35
+Pilot proposal ready
+ Phase 2
+Focus: Professional proposal that closes deals.
+1. Write complete pilot proposal: 2-week timeline, deliverables, pricing, ROI estimate
+2. Include: before/after defect rate, labor cost savings calculation for client
+3. Add 30-day full contract pricing on page 2 of proposal
+4. Have PDF ready to send within 5 minutes of any request
+Day
+36
+mAP 80% target
+ Phase 2
+Focus: Accuracy milestone — 80% mAP is commercially viable.
+1. Dataset: reach 600 images total across all 5 classes
+2. Run training v5: yolov8m, 300 epochs, full augmented dataset
+3. Target: mAP 80%+ — document officially
+4. If not reached: analyze confusion matrix and fix top 2 error patterns
+Day
+37
+Trend analytics dashboard
+ Phase 2
+Focus: Show clients how defect rate changes over time.
+1. Add time-series chart to Streamlit: defects per hour over full shift
+2. Show moving average line — highlights improving or worsening quality
+3. Add shift comparison view: today vs yesterday side by side
+4. This analytics feature is what sells the ongoing monthly subscription
+Day
+38
+Email alert integration
+ Phase 2
+Focus: Dashboard must email supervisor on critical defect spikes.
+1. Add email alert: if defect rate exceeds critical threshold → email supervisor
+2. Use smtplib or SendGrid API for email delivery
+3. Include in email: timestamp, defect count, screenshot of detection frame
+4. Test with your own email first before showing client
+
+
+--- PAGE 12 ---
+Day
+39
+Docker containerization
+ Phase 2
+Focus: Containerize system for easy deployment at client site.
+1. Write Dockerfile for the full detection system
+2. docker-compose.yml: detection service + MQTT broker + dashboard all together
+3. Test: docker-compose up should start entire system in one command
+4. This is how you deploy at client site — one command, zero setup friction
+Day
+40
+System documentation
+ Phase 2
+Focus: Professional docs = credibility with industrial clients.
+1. Write system documentation: architecture, installation, configuration, API reference
+2. Create architecture diagram: camera → RPi → MQTT → dashboard → DB → API
+3. Write FAQ: common questions industrial clients ask during demo
+4. Add all docs to GitHub /docs folder — clean and professional
+Day
+41
+Video demo v2
+ Phase 2
+Focus: Your best demo yet — use it in every pitch.
+1. Record professional 5-minute demo: problem → solution → live detection → dashboard → report → RPi
+2. Add narration explaining industrial value at each step of the demo
+3. Upload to YouTube unlisted — share link with all industrial contacts
+4. This replaces your Day 6 demo in all pitches going forward
+Day
+42
+Pilot negotiation
+ Phase 2
+Focus: By now, 1 company should be in active pilot discussion.
+1. Follow up every industrial contact with the new demo video link
+2. Push for pilot commitment: 2-week trial, ■50-75K, we prove ROI or adjust
+3. If anyone ready: schedule site visit this week — do not delay
+4. Collect at least 2 firms in active pilot negotiation stage
+Day
+43
+mAP 83%+ target
+ Phase 2
+Focus: Closing in on commercial-grade accuracy.
+1. Dataset: 700 images total — label remaining images today
+2. Training v6: full dataset, yolov8m, 300 epochs
+
+
+--- PAGE 13 ---
+3. Target: mAP 83%+ — check all 5 classes individually above 75%
+4. Compare v6 vs v5 — document improvement for pitch materials
+Day
+44
+Stress testing
+ Phase 2
+Focus: System must not crash during 8-hour factory shift.
+1. Run pipeline continuously for 4 hours — log FPS, memory, CPU usage
+2. Fix any memory leaks (frames not released properly in OpenCV)
+3. Add auto-cleanup for DB entries older than 30 days
+4. After fix: launch 8-hour test overnight to confirm stability
+Day
+45
+Overnight test review
+ Phase 2
+Focus: Did the 8-hour run succeed? Fix any crashes.
+1. Review overnight run: any crashes, memory issues, FPS degradation noted
+2. Fix all issues found — root cause, not just restart
+3. Launch second 8-hour test tonight — must pass twice consecutively
+4. Industrial clients need 24/7 reliability — this is non-negotiable
+Day
+46
+Packaging + branding
+ Phase 2
+Focus: System needs a name and a professional face.
+1. Name the product: VisionGuard QI or DefectSense Pro — pick one today
+2. Create logo in Canva — simple, industrial look, not student-project feel
+3. Update all docs, GitHub, pitch materials with product name and logo
+4. Add branded splash screen to Streamlit dashboard
+Day
+47
+Third factory visit
+ Phase 2
+Focus: Third visit — push for signed pilot today.
+1. Visit 2 new companies — electronics assembly or auto parts preferred
+2. Bring branded pitch doc, laptop, RPi — full kit
+3. Push for signed pilot agreement today — verbal yes + handshake counts
+4. Document each visit within 1 hour of leaving factory
+Day
+48
+Pilot agreement template
+ Phase 2
+
+
+--- PAGE 14 ---
+Focus: Simple 1-page agreement that closes deals fast.
+1. Write pilot agreement: scope, timeline, payment terms, success criteria
+2. Success criteria: system detects 80%+ of visible defects in pilot period
+3. Keep it simple — not a legal document, just a clear commitment
+4. Set up DocuSign free tier for digital signing convenience
+Day
+49
+Model v6 — 85% mAP
+ Phase 2
+Focus: Target commercial-grade accuracy achieved.
+1. Final v6 evaluation: must hit 85% mAP on 100-image test set
+2. If not reached: collect 50 more targeted images and retrain immediately
+3. Document model performance for pitch: system achieves 85%+ detection accuracy
+4. This number goes in every proposal from now — official performance claim
+ MILESTONE: 85% mAP — commercial grade achieved
+Day
+50
+Phase 2 complete
+ Phase 2
+Focus: Accuracy and stability achieved. Phase 3 is deployment.
+1. Phase 2 review: model accuracy, system stability, pilot pipeline status
+2. Must have: 85%+ mAP, 8h stability proven, Docker containerized, 1+ pilot in discussion
+3. Write Phase 3 plan: Days 51-75 — deployment and first paid pilots
+4. Post LinkedIn: Built an industrial AI vision system with 85% detection accuracy
+ MILESTONE: Phase 2 complete — accuracy and stability
+ proven
+
+
+--- PAGE 15 ---
+Phase 3: Industrial Deployment (Days 51–75)
+Day
+51
+First pilot kickoff
+ Phase 3
+Focus: First industrial pilot begins. Execute perfectly.
+1. Arrive at pilot site. Set up RPi + USB camera on their production line
+2. Establish baseline: manual defect rate before your system for comparison
+3. Run system for first 4 hours. Document detection rate carefully
+4. Evening: send client pilot day 1 report — professional and data-driven
+Day
+52
+Pilot day 2
+ Phase 3
+Focus: Improve on day 1 issues.
+1. Address any issues from day 1 — arrive with fixes already pushed to RPi
+2. Run second 4-hour session — compare with day 1 performance
+3. Compare detection rate with established baseline from day 1
+4. Take photos of RPi setup on the line — portfolio material for future pitches
+Day
+53
+Pilot week 1 report
+ Phase 3
+Focus: Impress client with a professional progress report.
+1. Write week 1 pilot report: detections made, accuracy vs baseline, defects caught
+2. Include: time saved per shift, estimated cost saving per week for client
+3. Present to client or send as polished PDF same day
+4. Ask directly: Based on week 1, are you ready to discuss full system contract?
+ MILESTONE: First pilot week complete
+Day
+54
+Pilot week 2
+ Phase 3
+Focus: Second week — prove consistency.
+1. Continue pilot — week 2 focus is consistency and handling edge cases
+2. If any misses occur: collect those images, fine-tune model overnight
+3. Ask client to show their most common defect type — ensure model catches it
+4. Prepare full contract proposal document for end of pilot presentation
+
+
+--- PAGE 16 ---
+Day
+55
+Pilot close + contract
+ Phase 3
+Focus: Convert pilot to full contract.
+1. Present 2-week pilot results: total defects caught, accuracy, client savings
+2. Quote full system: ■2-5L based on their line size and requirements
+3. If they say yes: sign agreement today — do not let it drag
+4. If hesitant: offer 6-month maintenance plan as incentive to close
+ MILESTONE: First industrial contract signed
+Day
+56
+Second pilot pipeline
+ Phase 3
+Focus: First client done. Second pilot must start this week.
+1. Approach second industrial company with pilot 1 case study as proof
+2. Pilot 1 results are now your sales proof — specific numbers, real data
+3. Quote second pilot at 30% higher than pilot 1 — proven value justifies it
+4. Target different industry: if pilot 1 was pharma, target auto parts or food
+Day
+57
+System v4 — yolov8l
+ Phase 3
+Focus: Upgrade to large model for higher accuracy clients.
+1. Train yolov8l (large) on full dataset for clients requiring maximum accuracy
+2. This version for high-budget clients such as pharma GMP requirement facilities
+3. Keep yolov8n for edge/RPi deployment — offer clients a clear choice
+4. CLI flag: --mode edge|server — clean dual-mode architecture
+Day
+58
+LinkedIn industrial case study
+ Phase 3
+Focus: Your best LinkedIn post — detailed case study.
+1. Write LinkedIn case study: How I built an AI system that caught 47 defects manual inspection missed
+2. Include: before/after photos anonymized, detection screenshots, specific result numbers
+3. This post will generate inbound industrial leads — minimum 500 words
+4. Tag relevant Hyderabad manufacturing and industrial LinkedIn groups
+Day
+59
+Second pilot start
+ Phase 3
+Focus: Second pilot running. Two industrial clients simultaneously.
+1. Begin second industrial pilot — different industry from first client
+
+
+--- PAGE 17 ---
+2. Apply all lessons from pilot 1: arrive with known good configuration
+3. Baseline measurement on day 1 — same methodology as pilot 1
+4. Evening report to client 2 same day — demonstrate professionalism
+Day
+60
+Day 60 system review
+ Phase 3
+Focus: Two-thirds done. System is battle-tested.
+1. Full system review: accuracy across both deployments, any stability issues
+2. Update model if pilot 2 exposes any gaps not covered by current training
+3. Post Day 60 LinkedIn update — your story is compelling and credible now
+4. Revenue from Track A so far: should be ■75,000-1,50,000 in pipeline
+ MILESTONE: Day 60 — two pilots running simultaneously
+Day
+61
+Pilot 2 week 1 results
+ Phase 3
+Focus: Present week 1 results to client 2.
+1. Week 1 report for pilot 2 — same professional format as pilot 1
+2. Push for full contract discussion — do not wait for them to ask
+3. Collect: exact defect types they care most about for model fine-tuning
+4. Tailor quote to their specific production line size and complexity
+Day
+62
+Third industrial lead
+ Phase 3
+Focus: Pipeline must always have 3 active conversations.
+1. Research and contact 5 new industrial companies with personalized outreach
+2. Send email with demo video link + pilot 1 case study PDF attached
+3. Third industrial contract pipeline begins — plant seed today
+4. 20 outreach messages total today across all channels
+Day
+63
+Pilot 2 close
+ Phase 3
+Focus: Convert pilot 2 to full contract.
+1. Present 2-week results for client 2 — data-driven presentation
+2. Full contract quote: ■2.5-6L based on scope
+3. Sign agreement and collect advance payment today
+4. Two industrial contracts = significant revenue milestone reached
+
+
+--- PAGE 18 ---
+MILESTONE: Second industrial contract signed
+Day
+64
+Remote monitoring upgrade
+ Phase 3
+Focus: Clients need to monitor from phone not just laptop.
+1. Build mobile-friendly dashboard — Streamlit is accessible on mobile browser
+2. Add ngrok or Cloudflare tunnel so client can access dashboard remotely
+3. Test on phone browser — ensure all metrics clearly visible
+4. This feature makes clients say they cannot live without the system
+Day
+65
+Maintenance contract
+ Phase 3
+Focus: Ongoing monthly contracts are the real business model.
+1. Offer both signed clients a monthly maintenance contract: ■15,000-25,000/month
+2. Includes: model retraining for new defect types, system updates, support
+3. Draft 1-page maintenance agreement — simple and clear language
+4. This turns ■3L one-time into ■30L over 2 years — explain this to client
+Day
+66
+Third pilot start
+ Phase 3
+Focus: Three industrial clients. You are running a business.
+1. Begin third industrial pilot — setup should be smooth and fast now
+2. Take note of any new defect type they have — expand dataset if needed
+3. Document: you are now running 3 simultaneous industrial deployments
+4. This level of operation is beyond what any student competitor will achieve
+Day
+67
+Case study publication
+ Phase 3
+Focus: 3 pilots = 3 case studies. Publish all of them.
+1. Write 3 case studies: one per industry — pharma, auto parts, food/electronics
+2. Post all 3 on GitHub /case-studies folder — professional documentation
+3. Share on LinkedIn as a carousel post for maximum engagement
+4. These 3 case studies become your most powerful sales assets going forward
+Day
+68
+Model v5 — 88% mAP
+ Phase 3
+Focus: Final model push before Phase 4 selling.
+
+
+--- PAGE 19 ---
+1. Dataset: 900+ images total including all hard examples from pilots
+2. Training v7: full dataset + hard examples from all 3 active pilots
+3. Target: mAP 88%+ — this is your final production model
+4. This accuracy number goes in all Phase 4 pitches and proposals
+Day
+69
+Portfolio complete
+ Phase 3
+Focus: Everything in one place — GitHub, LinkedIn, demo video.
+1. GitHub: code, docs, case studies, demo video link, architecture diagram all complete
+2. LinkedIn: project post, 3 case studies, updated demo video all published
+3. Portfolio page on Notion or GitHub Pages: all 3 case studies, pricing, contact
+4. This portfolio is your automated sales engine for all of Phase 4
+Day
+70
+Pricing strategy
+ Phase 3
+Focus: Set final pricing tiers before Phase 4 selling.
+1. Define 3 pricing tiers: Starter ■1.5L, Professional ■3L, Enterprise ■6L
+2. Starter: RPi + 3 defect classes + basic dashboard
+3. Professional: server + 5 classes + full dashboard + email alerts + API
+4. Enterprise: multi-line + custom training + maintenance contract included
+Day
+71
+Pilot 3 close
+ Phase 3
+Focus: Third contract. Three paying industrial clients.
+1. Pilot 3 results presentation — data-driven and professional
+2. Quote using new pricing tiers defined on Day 70
+3. Sign contract and collect advance payment today
+4. Three industrial contracts = ■4.5-18L depending on tiers selected
+ MILESTONE: Third industrial contract signed
+Day
+72
+Factory visit round 4
+ Phase 3
+Focus: Keep building pipeline even while delivering.
+1. Visit 3 new industrial companies with all 3 case studies in hand
+2. Quote at Phase 4 prices — your track record justifies premium pricing
+3. Plant seeds for Phase 4 contracts — follow up within 24 hours
+4. Each visit adds to pipeline even if contract signs in month 4
+
+
+--- PAGE 20 ---
+Day
+73
+Upwork industrial niche
+ Phase 3
+Focus: International clients pay premium for industrial AI vision.
+1. Create or update Upwork profile with industrial vision specialization
+2. Apply to 5 jobs: computer vision, defect detection, industrial AI
+3. Portfolio link: GitHub + demo video — stand out from generalist profiles
+4. International rate: ■5,000-8,000/hr for this industrial specialization
+Day
+74
+System hardening
+ Phase 3
+Focus: 3 deployed systems must be rock-solid for Phase 4.
+1. Test all 3 deployed systems remotely — check logs, FPS, any issues
+2. Push any fixes remotely via SSH to RPi units
+3. Ensure all 3 clients have remote access dashboard working correctly
+4. Prepare maintenance schedule for all 3 systems — proactive support
+Day
+75
+Phase 3 complete
+ Phase 3
+Focus: Three clients, production-grade system, ■6-15L earned.
+1. Phase 3 review: clients contracted, revenue earned, system accuracy confirmed
+2. Must have: 3 industrial clients, 88%+ mAP, all systems stable
+3. Write Phase 4 plan: Days 76-90 — scaling and final revenue push
+4. Post LinkedIn: Phase 3 complete milestone — 3 paying industrial clients
+ MILESTONE: Phase 3 complete — 3 industrial clients
+ contracted
+
+
+--- PAGE 21 ---
+Phase 4: Scale & Close (Days 76–90)
+Day
+76
+Phase 4 — scale to 5 clients
+ Phase 4
+Focus: Add 2 more industrial clients in final 15 days.
+1. Target 2 new industrial clients from all visits and outreach this phase
+2. Follow up all LinkedIn inbound leads from case study posts
+3. International: push Upwork industrial vision contracts actively
+4. Every new client adds ■1.5-6L — each one matters significantly
+Day
+77
+Maintenance revenue activation
+ Phase 4
+Focus: Recurring income from existing 3 clients.
+1. All 3 existing clients: convert to monthly maintenance contracts today
+2. Monthly income: ■45,000-75,000 from maintenance contracts alone
+3. This income continues after Day 90 — it is the foundation of the business
+4. Draft and sign all 3 maintenance agreements before end of day
+Day
+78
+4th industrial client
+ Phase 4
+Focus: Four paying industrial clients.
+1. Close 4th industrial client from Phase 3 pipeline — they are warm now
+2. Begin pilot immediately — you know the full process inside out
+3. Timeline: 2-week pilot → full contract signed by Day 90
+4. Quote at Enterprise tier if they have multiple production lines
+Day
+79
+Upwork first contract
+ Phase 4
+Focus: International income stream activated.
+1. Land first Upwork contract in industrial vision niche — any size counts
+2. Deliver fast and over-deliver — 5-star review unlocks better clients
+3. 5-star review means you can raise Upwork rate to ■6,000/hr equivalent
+4. Apply to 3 more Upwork jobs immediately after landing first contract
+
+
+--- PAGE 22 ---
+Day
+80
+Revenue calculation
+ Phase 4
+Focus: Where exactly are you? What closes the gap?
+1. Full revenue audit: earned from industrial contracts + maintenance + Upwork
+2. Calculate exact gap remaining to ■15L target
+3. Identify the 1-2 specific deals that close the remaining gap
+4. Focus 100% of remaining days on those exact identified deals
+ MILESTONE: Revenue gap calculation day
+Day
+81
+5th industrial client
+ Phase 4
+Focus: Five industrial clients running VisionGuard.
+1. Close 5th industrial client — use all 4 previous case studies as proof
+2. At 5 clients on maintenance contracts: ■75,000-1,25,000/month recurring
+3. This is a real business now — not a project, not a freelance gig
+4. 5th client pitch is now the easiest because your track record sells itself
+Day
+82
+Final delivery sprint
+ Phase 4
+Focus: All pilots must convert to contracts before Day 90.
+1. Pilot 4: push to close this week — data is ready, proposal is ready
+2. Every open proposal: call every contact — decision now, not next week
+3. Collect all outstanding partial payments aggressively today
+4. Target: all contracts signed and advances collected by Day 86
+Day
+83
+Pilot 4 close
+ Phase 4
+Focus: Fourth contract signed.
+1. 2-week pilot 4 results presentation — professional and data-driven
+2. Sign full contract and collect advance payment on same call
+3. Update total revenue count — celebrate this milestone internally
+4. Ask for referral immediately after signing — strike while warm
+ MILESTONE: Fourth industrial contract signed
+Day
+84
+Collect all outstanding
+ Phase 4
+Focus: Work done but not collected is not income.
+
+
+--- PAGE 23 ---
+1. Call every client — any outstanding payment must be collected this week
+2. Send final invoice to every delivered milestone immediately on completion
+3. Offer 5% discount for full payment today on any hesitant client
+4. Target: all earned income fully collected by Day 87 maximum
+Day
+85
+Future pipeline seeding
+ Phase 4
+Focus: Plant seeds for month 4 income beyond Day 90.
+1. Send 20 outreach messages to new industrial companies — future pipeline
+2. Post LinkedIn: looking for beta clients — offer 20% discount for next 3
+3. Ask all 5 existing clients for 1 referral each — formal referral ask
+4. These actions generate income after Day 90 — the business continues growing
+Day
+86
+Documentation finalized
+ Phase 4
+Focus: Complete system docs = faster future deployments.
+1. Finalize all documentation: installation, config, user manual, API reference
+2. User manual should allow a non-technical client to use the dashboard
+3. This reduces your support time significantly and increases client confidence
+4. Push final comprehensive docs to GitHub — clean and professional
+Day
+87
+LinkedIn story post
+ Phase 4
+Focus: Your 87-day build story is your best portfolio piece.
+1. Write comprehensive LinkedIn post: Day 1 to Day 87 — what you built and earned
+2. Include: system evolution, pilot results, client wins, key lessons learned
+3. This post will define your professional reputation for years ahead
+4. Minimum 800 words — write it with honesty and specific numbers
+Day
+88
+Maintenance contracts secured
+ Phase 4
+Focus: Monthly recurring revenue locked in.
+1. All 5 clients: maintenance contracts signed and first payment confirmed
+2. Monthly recurring income: ■75,000-1,25,000/month going forward
+3. This income continues indefinitely — the project has become a real business
+4. Confirm month 2 maintenance payments from first 3 clients this week
+ MILESTONE: Recurring monthly revenue locked in
+
+
+--- PAGE 24 ---
+Day
+89
+Final revenue push
+ Phase 4
+Focus: 1 day of work left. Close everything.
+1. Final collection: every outstanding rupee must be collected today or tomorrow
+2. Last proposal follow-up: any warm lead that has not decided — final push
+3. Calculate total earned: should be ■12-18L by end of today
+4. Plan what you build next — write it tonight while energy is high
+Day
+90
+Day 90 — VisionGuard complete
+ Phase 4
+Focus: You built a commercial industrial AI product in 90 days.
+1. Final count: total revenue from Track A across all income streams
+2. Document everything: model accuracy, clients, revenue, key lessons learned
+3. Post final LinkedIn update: the complete VisionGuard journey from Day 1
+4. Plan version 2: VisionGuard is now a real product — what does v2 look like?
+ MILESTONE: Track A — 90 days complete
+
+
+--- PAGE 25 ---
+Track B: AI Automation Agency for
+ SMBs
+ n8n | WhatsApp API (WATI) | Claude API | Google Sheets | Razorpay | Upwork
+
+
+--- PAGE 26 ---
+Day
+0
+Day 0 — Pre-start
+ Pre-start
+Focus: Mindset locked before Day 1.
+1. Write ■15L goal on paper — stick it above your desk where you see it daily
+2. Delete Instagram/YouTube/Reels from phone — not mute, physically delete
+3. Tell 1 trusted person about your 90-day agency goal for accountability
+4. Confirm n8n running at localhost:5678 and WATI signup completed
+ Phase 1: First 7 Bots (Days 1–22)
+Day
+1
+n8n first real workflow
+ Phase 1
+Focus: Build something that actually sends a WhatsApp message.
+1. Open n8n at localhost:5678. Create new workflow from scratch
+2. Add webhook trigger node → HTTP Request node → WATI API send message
+3. Sign up for WATI.io free trial. Get sandbox API credentials and test number
+4. Send your own phone a WhatsApp message via the workflow — first win achieved
+Day
+2
+Clinic appointment bot
+ Phase 1
+Focus: First sellable product — appointment reminder bot.
+1. Build complete workflow: webhook → format message → send WhatsApp reminder
+2. Message includes: patient name, doctor name, appointment date and time
+3. Test with 5 different patient records through the webhook endpoint
+4. Record 60-second demo on your phone — this is your first sales video
+Day
+3
+Google Sheets logging
+ Phase 1
+Focus: Every sent message should be logged automatically.
+1. Add Google Sheets node to clinic bot: log every sent message with timestamp
+2. Columns: Timestamp, Patient Name, Phone, Message, Status
+3. Connect Google account to n8n via OAuth credentials
+4. Test: send 3 reminders and verify they appear correctly in sheet
+
+
+--- PAGE 27 ---
+Day
+4
+Real estate lead bot
+ Phase 1
+Focus: Second product — real estate lead capture and auto-reply.
+1. Build workflow: form submission → WhatsApp auto-reply to new lead
+2. Message: Hello [name], thanks for your interest. Agent will call within 1 hour.
+3. Log lead to Google Sheets with status: New automatically
+4. This is your second sellable product — record 60-second demo today
+Day
+5
+CA firm invoice bot
+ Phase 1
+Focus: Third product — invoice extraction and notification.
+1. Build: invoice image sent via WhatsApp → Claude API extracts data → logs to Sheet
+2. Fields to extract: vendor name, amount, date, invoice number
+3. Sign up for Anthropic API access — get API key and test with curl command
+4. CA firms will pay ■40,000-60,000 for this workflow alone — high value product
+Day
+6
+3 products packaged
+ Phase 1
+Focus: Turn demos into sellable products with names and prices.
+1. Name the 3 products: ClinicBot ■35K, LeadBot ■28K, InvoiceBot ■48K
+2. Create 3 product cards in Canva — one clean PDF per product
+3. Price includes setup + 1 month support. Offer ■8,000-12,000/month retainer
+4. Portfolio page on Notion: all 3 demos embedded, pricing, contact details
+Day
+7
+Week 1 review
+ Phase 1
+Focus: 3 products built. Time to start selling actively.
+1. Test all 3 bots end-to-end — find and fix any bugs or edge cases
+2. Record a 3-minute combined demo video showing all 3 products working
+3. Upload to YouTube unlisted — this link goes in every pitch from now
+4. Plan week 2: selling and first client close are the only objectives
+Day
+8
+Scheduled automation
+ Phase 1
+Focus: Add time-based triggers — runs automatically without human input.
+1. Add cron schedule trigger to clinic bot: send daily reminders at 9 AM automatically
+2. Client does not need to trigger anything — the system just runs on its own
+
+
+--- PAGE 28 ---
+3. Test with 3 upcoming appointments loaded in the Google Sheet
+4. This feature is worth an extra ■5,000 in every pitch — mention it explicitly
+Day
+9
+First demo call
+ Phase 1
+Focus: Convert first outreach reply to a live demo.
+1. Schedule and do first demo call with any business that has responded
+2. Show: live bot sending WhatsApp to a real number during the call itself
+3. Quote confidently after demo: ■28,000-48,000 depending on product type
+4. Follow up with proposal PDF within 30 minutes of call ending — speed matters
+Day
+10
+Fee collection bot
+ Phase 1
+Focus: Fourth product — coaching institute fee reminders.
+1. Build: student database in Google Sheet → WhatsApp fee reminder on due date
+2. Include Razorpay UPI payment link directly in the WhatsApp message
+3. Track paid/unpaid status auto-updated in sheet when payment confirmed
+4. Coaching institutes in Ameerpet are perfect target — high student volume
+Day
+11
+First client close attempt
+ Phase 1
+Focus: Push hard to close first paying client today.
+1. Follow up every pending proposal — call directly if no reply in 48 hours
+2. Offer free 30-minute setup demo at their office to reduce resistance
+3. College projects on Telegram: post in 5 groups as parallel income stream
+4. Any payment — even ■5,000 — is a milestone that proves the model works
+Day
+12
+Logistics bot
+ Phase 1
+Focus: Fifth product — expands to a new high-value vertical.
+1. Build: order status update automation — Sheets row update → WhatsApp to customer
+2. Trigger fires when status column changes to Shipped or Delivered
+3. This serves logistics companies, e-commerce, medical supply chains
+4. Hyderabad has serious logistics operations in Kukatpally and Balanagar
+Day
+13
+Outreach scale-up
+ Phase 1
+
+
+--- PAGE 29 ---
+Focus: Volume day — 20 messages, 3 demo calls targeted.
+1. Send 20 cold messages across all 5 verticals today
+2. Try to book 3 demo calls for this week — be specific about time slots
+3. College projects: close first deal — any size, any project type
+4. Post LinkedIn: I built 5 WhatsApp automation bots in 12 days — show demo
+Day
+14
+HR onboarding bot
+ Phase 1
+Focus: Sixth product — high-value corporate automation.
+1. Build: new employee WhatsApp onboarding sequence over 7 days
+2. Day 1 welcome, Day 3 documents reminder, Day 7 orientation quiz link
+3. Multi-step sequence using n8n wait nodes — sophisticated automation
+4. Mid-size companies pay ■50,000-80,000 for this — higher ticket product
+Day
+15
+Phase 1 midpoint
+ Phase 1
+Focus: 6 bots built. First sale must happen this week.
+1. Demo all 6 bots working: clinic, real estate, CA/invoice, coaching, logistics, HR
+2. Record master demo video: all 6 products in 5 minutes — one comprehensive video
+3. Close first paying client — any product, any size, collect advance today
+4. GitHub: all 6 workflow JSONs pushed and documented properly
+ MILESTONE: First paying client — close this week
+Day
+16
+First client onboarded
+ Phase 1
+Focus: Execute first paid project flawlessly.
+1. Begin setup for first paying client — discovery call first, then build
+2. Understand their exact need — do not build generic, build their specific flow
+3. Set clear timeline: delivery in 5-7 days maximum
+4. Collect 50% advance payment before starting any work — firm policy
+Day
+17
+Razorpay integration
+ Phase 1
+Focus: Add payment collection to bots — clients love this feature.
+1. Integrate Razorpay payment links into clinic bot and coaching fee bot
+2. When appointment confirmed: auto-send Razorpay payment link to patient
+3. When payment received: auto-update sheet status + send receipt automatically
+
+
+--- PAGE 30 ---
+4. This adds ■8,000 to every pitch — payments + reminders in one system
+Day
+18
+Second demo booked
+ Phase 1
+Focus: Pipeline must have 3+ active conversations at all times.
+1. Book minimum 2 more demo calls for this week — be proactive
+2. Outreach: 15 messages today — new target: restaurants and hotels
+3. Restaurant reservation + WhatsApp confirmation is a great product to show
+4. Document demo feedback: what questions prospects ask most frequently
+Day
+19
+Restaurant + hotel bot
+ Phase 1
+Focus: Seventh product — hospitality automation vertical.
+1. Build: table reservation → WhatsApp confirmation + day-before reminder
+2. Include: Reply CANCEL to cancel or CONFIRM to confirm — response tracking
+3. Track all confirmations and cancellations in Google Sheet automatically
+4. Hyderabad restaurant market is large — Banjara Hills, Jubilee Hills targets
+Day
+20
+First delivery
+ Phase 1
+Focus: Deliver client project 1. Collect remaining payment.
+1. Complete and deliver first client project — fully tested and documented
+2. Full walkthrough call: show client how to use and manage their bot
+3. Collect remaining 50% payment during the delivery call — do not delay
+4. Ask for testimonial and LinkedIn recommendation immediately after delivery
+Day
+21
+Retainer close
+ Phase 1
+Focus: Every delivered client should be on a monthly retainer.
+1. Upsell client 1 to ■8,000/month retainer — maintenance and updates
+2. Draft retainer agreement: 1-page, simple language, clear deliverables
+3. Retainer income compounds every month — this is the foundation
+4. Close client 2 from demo pipeline this week alongside retainer pitch
+Day
+22
+Phase 1 complete
+ Phase 1
+Focus: 7 bots, 1+ client, first retainer. Solid foundation.
+
+
+--- PAGE 31 ---
+1. Phase 1 review: bots built, clients closed, revenue earned honestly
+2. Must have: 7 working bots, 1 paid client, 1 retainer discussion started
+3. Revenue check: ■30,000-60,000 earned by end of Phase 1
+4. Write Phase 2 plan: Days 23-50 — client scaling is the only objective
+ MILESTONE: Phase 1 complete — 7 bots built
+
+
+--- PAGE 32 ---
+Phase 2: First 8 Clients (Days 23–50)
+Day
+23
+Client 2 onboard
+ Phase 2
+Focus: Second client, second project. Delivery machine starts.
+1. Onboard client 2 — collect advance payment on the same onboarding call
+2. Identify their bot type and customize from your existing template library
+3. Timeline: deliver in 5 days using template as base
+4. Outreach: 15 messages + 5 Telegram college project offers in parallel
+Day
+24
+n8n template library
+ Phase 2
+Focus: Build faster using your own organized template library.
+1. Export all 7 workflows as JSON templates organized by vertical
+2. Verticals: Healthcare, Real Estate, Finance, Education, Logistics, Hospitality, HR
+3. Each template has a README: what it does, required credentials, customization guide
+4. This library means new clients take 1 day to set up instead of 5
+Day
+25
+Client 2 delivery
+ Phase 2
+Focus: 5-day delivery cycle now running consistently.
+1. Deliver client 2 project — complete, tested, and documented
+2. Collect remaining payment during delivery call — same-call collection policy
+3. Request testimonial and LinkedIn recommendation same day as delivery
+4. Pitch retainer immediately after delivery on same call — do not wait
+Day
+26
+Client 3 + higher pricing
+ Phase 2
+Focus: Raise price with each client — track record justifies it.
+1. Close client 3 — quote 20% higher than client 2 pricing
+2. With 2 delivered projects and testimonials you deserve and command higher prices
+3. New price floor: ClinicBot ■42K, LeadBot ■34K, InvoiceBot ■58K
+4. Onboard and collect advance payment on the same day as close
+
+
+--- PAGE 33 ---
+Day
+27
+AI chatbot upgrade
+ Phase 2
+Focus: Add LLM to bots for intelligent contextual auto-replies.
+1. Upgrade clinic bot: instead of fixed reply use Claude API for contextual response
+2. Patient replies with any question — bot answers intelligently and accurately
+3. This upgrade adds ■10,000 to the product price as a clear value add
+4. Build as optional add-on: AI-powered replies +■10K — easy upsell
+Day
+28
+Month 1 revenue audit
+ Phase 2
+Focus: First month check — where is income really?
+1. Count honestly: clients delivered, retainers active, pipeline total value
+2. Revenue target: ■60,000-1,20,000 by Day 30 — check against actual
+3. If behind: emergency mode — 20 messages/day, drop price once to close one deal
+4. If on track: raise prices again — reward yourself for being on track
+ MILESTONE: Month 1 revenue checkpoint
+Day
+29
+T-Hub startup outreach
+ Phase 2
+Focus: Startup clients have budget and repeat automation needs.
+1. Research 5 T-Hub resident startups currently in their active cohort
+2. Message founders: I build WhatsApp automation that reduces manual ops by 80%
+3. Startups need: lead capture bot, customer support bot, HR onboarding automation
+4. One startup client can be ■1-2L for a complex multi-workflow implementation
+Day
+30
+Complex workflow product
+ Phase 2
+Focus: Build a premium complex product — higher ticket.
+1. Build: multi-step customer support bot — FAQ auto-reply + escalation + ticketing
+2. If bot cannot answer: create support ticket in Google Sheets + notify human agent
+3. Price: ■75,000-1,20,000 for full setup — significantly higher than simple bots
+4. Target: mid-size companies with customer support teams of 5+ people
+Day
+31
+Upwork profile launch
+ Phase 2
+Focus: International clients pay 5x Indian rates for automation.
+1. Create Upwork profile: n8n automation + WhatsApp API + workflow development niche
+
+
+--- PAGE 34 ---
+2. Rate: $35/hr minimum — do not go below this under any circumstances
+3. Portfolio: link to GitHub workflow library + YouTube demo video
+4. Apply to 5 jobs today: n8n automation, Make/Zapier workflows, WhatsApp Business API
+Day
+32
+Client 3 delivery
+ Phase 2
+Focus: Third delivered client — track record growing strongly.
+1. Deliver client 3 project — complete, tested, documented
+2. Collect payment + testimonial during delivery call
+3. Push retainer immediately after delivery — standard close procedure
+4. Ask for referral: Do you know 1 other business that could use this system?
+Day
+33
+Referral engine
+ Phase 2
+Focus: Delivered clients are your most effective sales team.
+1. Call all 3 delivered clients — specific ask: 1 referral contact from each
+2. Offer ■3,000 referral bonus for any referred client who actually pays
+3. Referred clients are warmer than cold outreach — close rate is 3x higher
+4. Log all referral contacts in a dedicated tracking sheet
+Day
+34
+Client 4 close
+ Phase 2
+Focus: Four clients = you are running an automation agency.
+1. Close client 4 — different vertical from previous 3 for portfolio breadth
+2. Collect advance payment on the same onboarding call — firm policy
+3. Deliver in 5 days using template library — faster than ever before
+4. Revenue target: ■1,50,000 total by Day 35 — check against actual
+ MILESTONE: ■1.5L revenue target
+Day
+35
+Revenue check
+ Phase 2
+Focus: ■1.5L by now. Raise prices again if on track.
+1. Revenue audit: 4 clients + retainers + any college project income counted
+2. If on track: raise all prices 25% immediately for all new clients
+3. If behind: emergency outreach — 25 messages today, drop price once to close
+4. Upwork: follow up all proposals sent — any first response yet?
+
+
+--- PAGE 35 ---
+Day
+36
+Client 4 delivery
+ Phase 2
+Focus: 4-day delivery cycle. You are getting consistently faster.
+1. Deliver client 4 in 4 days using template as base — quality maintained
+2. Collect payment + testimonial + upsell to AI-powered reply add-on (+■10K)
+3. Immediately push to close client 5 on same day as client 4 delivery
+4. 4 clients delivered = strong social proof for all future pitches
+Day
+37
+LinkedIn content week
+ Phase 2
+Focus: Content generates inbound — post 3 times this week.
+1. Post 1: client case study — How a Hyderabad clinic reduced no-shows by 60%
+2. Post 2: Top 5 manual tasks Hyderabad businesses can automate today
+3. Post 3: demo video with industrial use case — different audience
+4. Each post: connect with 20 new Hyderabad business owners after posting
+Day
+38
+Upwork first contract
+ Phase 2
+Focus: First international income — a major milestone.
+1. Land first Upwork contract — even $100 validates the international market
+2. Deliver with exceptional quality — 5-star review is the only acceptable outcome
+3. 5-star review means you can raise Upwork rate to $50/hr immediately
+4. Apply to 3 more Upwork jobs right after landing first contract
+Day
+39
+Client 5 delivery
+ Phase 2
+Focus: Five delivered clients. You have an agency by definition.
+1. Deliver client 5 — complete, tested, documented as always
+2. Collect payment + testimonial + formal referral ask
+3. 5 testimonials now — add all of them to portfolio page
+4. Revenue from 5 clients + retainers: should be ■2-3L total by now
+Day
+40
+Onboarding automation
+ Phase 2
+Focus: Automate your own client intake — handle 6+ clients without extra time.
+1. Build your own internal onboarding bot using n8n
+2. New client fills form → receives welcome message + setup checklist + calendar link
+
+
+--- PAGE 36 ---
+3. This reduces your time per new client by 2 hours — critical for scaling
+4. You are now an automation agency that uses automation to run itself
+Day
+41
+Second Upwork contract
+ Phase 2
+Focus: Upwork is a real income stream now — treat it as such.
+1. Land second Upwork contract — target $200-500 budget range
+2. 2 Upwork contracts + 1 review = credible international seller profile
+3. Apply to 5 more jobs — aim only for $500+ projects now
+4. Local: push hard to close client 6 this week
+Day
+42
+Retainer audit
+ Phase 2
+Focus: Monthly recurring income is your stability foundation.
+1. Count all active retainers: target 4 retainers at ■8,000-12,000/month each
+2. 4 retainers = ■32,000-48,000/month base income — this is your floor
+3. Call any delivered client not on retainer — pitch retainer today
+4. New pitch frame: For ■8K/month I maintain, update, improve your bot continuously
+Day
+43
+Phase 2 midpoint
+ Phase 2
+Focus: 6 clients, recurring income, Upwork active. Scale intensifies.
+1. Day 43 review: clients delivered, revenue earned, retainers active, Upwork income
+2. Revenue must be ■2.5-3.5L by now — check honestly against actual
+3. If behind: aggressive close push — every warm lead contacted today
+4. If on track: raise all prices 20% for new clients immediately
+ MILESTONE: ■2.5–3.5L midpoint target
+Day
+44
+Large client target
+ Phase 2
+Focus: One startup or corporate client beats five SMB clients.
+1. Target 3 mid-size companies in HITEC City area — 50-200 employees
+2. Pitch: multi-bot workflow package — support + lead capture + HR in one
+3. Package price: ■1.5-3L for full multi-workflow implementation
+4. One enterprise client covers 3 weeks of SMB outreach effort financially
+
+
+--- PAGE 37 ---
+Day
+45
+Client 7 delivery
+ Phase 2
+Focus: Delivery machine running smoothly and consistently.
+1. Deliver client 7 in 3 days — template library makes this achievable
+2. Collect payment + testimonial + referral ask — standard close sequence
+3. 7 delivered clients = strong social proof and compelling portfolio
+4. Revenue should be ■3L+ by now — check honestly
+ MILESTONE: ■3L revenue target
+Day
+46
+Enterprise pitch
+ Phase 2
+Focus: Land one enterprise client this week — push hard.
+1. Follow up all 3 HITEC City leads from Day 44 outreach
+2. Push for a discovery call: I want to understand your workflows before quoting
+3. Discovery first, quote second — enterprise clients appreciate this approach
+4. Potential: ■2-4L from single enterprise deal — worth significant effort
+Day
+47
+Advanced n8n features
+ Phase 2
+Focus: Complex workflows command significantly higher prices.
+1. Learn and build: n8n AI agent node available in recent versions
+2. Build: intelligent document processor — upload → AI extracts → stores + notifies
+3. Price: ■60,000-80,000 — significantly higher than simple reminder bots
+4. Target: legal firms, CA firms, medical practices with document workflows
+Day
+48
+Client 8 delivery
+ Phase 2
+Focus: Eight clients. Consistent delivery machine proven.
+1. Deliver client 8 in 3 days — quality maintained at every delivery
+2. Each delivery is faster now — 2-3 days per project with template library
+3. Revenue per client: ■35,000-65,000 + monthly retainer
+4. 8 clients + retainers = ■3.5-4.5L earned by now total
+Day
+49
+Phase 2 final push
+ Phase 2
+Focus: Push ■4L total by Day 50 — aggressive sprint.
+1. Aggressive collection: every outstanding payment collected today
+
+
+--- PAGE 38 ---
+2. Push 3 warm leads to close — offer valid until today framing
+3. Retainers: collect month 2 from all early clients this week
+4. Upwork: collect all pending payments from active contracts
+Day
+50
+Phase 2 complete
+ Phase 2
+Focus: 8+ clients, active retainers, Upwork income. Real agency.
+1. Phase 2 review: clients delivered, revenue earned, retainers active, Upwork income
+2. Must have: 8 clients delivered, 4+ retainers signed, ■3.5-5L total earned
+3. Write Phase 3 plan: Days 51-75 — scale to 15 clients is the target
+4. Post LinkedIn: 50-day automation agency milestone update with real numbers
+ MILESTONE: Phase 2 complete — 8 clients, real agency
+
+
+--- PAGE 39 ---
+Phase 3: Agency at Scale (Days 51–75)
+Day
+51
+Phase 3 — agency at scale
+ Phase 3
+Focus: From 8 clients to 15 clients in 25 days.
+1. New pricing: 30% higher than Phase 2 for all products — justified by track record
+2. Post LinkedIn: New client intake open — limited spots available this month
+3. Target: 2 new clients closed per week minimum
+4. Outreach volume: 20 messages per day from Phase 3 onward — non-negotiable
+Day
+52
+First enterprise client
+ Phase 3
+Focus: Land the enterprise deal — ■2-4L in one contract.
+1. Discovery call with best HITEC City prospect — listen more than talk
+2. Understand their exact workflow pain before proposing any solution
+3. Quote comprehensive package: ■1.5-3L for full multi-workflow implementation
+4. Enterprise deal = 3-5x a normal SMB deal in revenue — worth full focus
+Day
+53
+Client 9 + 10 simultaneously
+ Phase 3
+Focus: Two closings in one day — template makes this possible.
+1. Close clients 9 and 10 on same day — use template library for both
+2. Collect advances from both clients on their onboarding calls
+3. Revenue: ■70,000-1,30,000 in advances from two closings in one day
+4. Template library makes this possible — same quality delivered 3x faster
+Day
+54
+Upwork senior tier
+ Phase 3
+Focus: Raise Upwork rate to $60/hr with 2 positive reviews.
+1. Update Upwork profile: raise hourly rate to $60 today
+2. Apply only to $500+ budget projects from now — filter strictly
+3. 2 reviews + quality portfolio = fully credible at this rate internationally
+4. International income target: $1,500+ total by Day 75
+
+
+--- PAGE 40 ---
+Day
+55
+Enterprise proposal close
+ Phase 3
+Focus: Enterprise deal must close this week — push hard.
+1. Follow up enterprise proposal — call directly, do not rely on email
+2. Push for decision: When would you like to start? — direct question
+3. If hesitant: offer to automate 1 workflow free as proof of concept only
+4. Enterprise close = single biggest revenue event of the entire 90-day sprint
+Day
+56
+Clients 9+10 delivery
+ Phase 3
+Focus: 3-day delivery cycle locked in — quality maintained.
+1. Deliver clients 9 and 10 on same day — 3-day cycle complete
+2. Collect both full payments on same day — double collection event
+3. 2 testimonials + retainer pitches for both — standard close sequence
+4. Revenue from these 2 clients alone: ■70,000-1,30,000 in payments
+Day
+57
+Content marketing peak
+ Phase 3
+Focus: LinkedIn should generate 5+ inbound leads per week now.
+1. Post 4 LinkedIn pieces this week: case study, tutorial, demo video, client result
+2. Each post connects with 30 new Hyderabad business owners
+3. Inbound leads reduce outreach burden — let content work for you passively
+4. Post in 5 Hyderabad business LinkedIn groups for wider reach
+Day
+58
+Client 11 + 12 delivery
+ Phase 3
+Focus: 12 clients total. Agency is fully running.
+1. Onboard and deliver clients 11 and 12 — 3 days each with template
+2. Revenue from 12 clients total: ■5-7L earned so far
+3. Retainers: 6-8 active at ■8,000-12,000/month = ■48,000-96,000/month base
+4. You no longer have a revenue problem — you now have a capacity problem
+Day
+59
+Junior hire or delegate
+ Phase 3
+Focus: Capacity problem means it is time to delegate lower-value work.
+1. If overloaded: find 1 junior ECE student to handle simpler bot setups
+2. Division: you take discovery, architecture, enterprise. Junior takes simple setups.
+
+
+--- PAGE 41 ---
+3. Pay junior ■8,000-12,000 per project — you keep 60-70% of total revenue
+4. This scales the agency without burning you out before Day 90
+Day
+60
+Day 60 revenue audit
+ Phase 3
+Focus: ■7-8L must be within reach now — check honestly.
+1. Full audit: all income streams — setup fees, retainers, Upwork, college projects
+2. Should be ■6-8L earned or firmly committed by Day 60
+3. Enterprise client: if signed this alone adds ■2-4L to total
+4. Identify exactly what closes the final ■7L gap to ■15L target
+ MILESTONE: ■6–8L Day 60 checkpoint
+Day
+61
+Enterprise delivery start
+ Phase 3
+Focus: Enterprise client is your biggest single project.
+1. Begin enterprise client project — discovery complete, building starts today
+2. Daily check-ins with client — enterprise clients need more communication
+3. Document everything — enterprise clients want progress reports regularly
+4. Target: deliver enterprise project fully by Day 72 maximum
+Day
+62
+Clients 13 + 14
+ Phase 3
+Focus: 14 clients total. One from the 15-client target.
+1. Close clients 13 and 14 — deliver in 2-3 days each using template
+2. 14 total testimonials — unbeatable social proof for all future pitches
+3. Revenue from client 13 and 14: ■42,000-65,000 each in setup fees
+4. Push hard for referrals from both delivered clients immediately
+Day
+63
+New product: AI agent
+ Phase 3
+Focus: Add premium product to portfolio — highest ticket.
+1. Build: full AI customer support agent using n8n AI agent node
+2. Handles: FAQ, booking, complaint, escalation — all in one intelligent flow
+3. Price: ■1,20,000-2,00,000 for full agent setup — premium positioning
+4. This is your premium offering — not for every client but for the right ones
+
+
+--- PAGE 42 ---
+Day
+64
+Retainer month 2 collection
+ Phase 3
+Focus: Recurring income is compounding month over month.
+1. Collect month 2 retainer from all early clients — standard collection call
+2. Total monthly retainers by Phase 3: ■80,000-1,50,000 per month
+3. This recurring income is your greatest long-term asset from this sprint
+4. Confirm month 3 renewals while collecting month 2 — lock in future income
+ MILESTONE: ■80K–1.5L/month retainer income
+Day
+65
+Enterprise midpoint
+ Phase 3
+Focus: Enterprise project halfway done — show impressive progress.
+1. Enterprise client: mid-project demo — show 60% of system working
+2. Address any scope changes now — better to clarify than face last-minute issues
+3. Collect milestone payment if it was agreed in the contract terms
+4. Their satisfaction at midpoint determines whether they refer others to you
+Day
+66
+Client 15 close
+ Phase 3
+Focus: 15 clients. Agency milestone reached.
+1. Close client 15 — the symbolic 15-client milestone for the sprint
+2. With junior handling simpler projects: you now have real capacity
+3. Post LinkedIn: 15 automation clients in 66 days — real and specific number
+4. Revenue from 15 clients + retainers + Upwork: ■8-10L total by now
+ MILESTONE: 15 clients milestone reached
+Day
+67
+Agency pricing page
+ Phase 3
+Focus: You are an agency now — price like a professional agency.
+1. Update portfolio with pricing reflecting your 15-client track record
+2. Starter: ■45K, Professional: ■75K, Enterprise: ■1.5-3L per implementation
+3. Monthly retainer packages: Basic ■10K, Growth ■18K, Agency ■30K
+4. Premium pricing filters out low-budget clients who waste time
+Day
+68
+Upwork income milestone
+ Phase 3
+Focus: Upwork total: $1,000+ earned internationally.
+
+
+--- PAGE 43 ---
+1. Upwork: should have $800-1,500 earned from multiple contracts by now
+2. Apply to 3 premium jobs: $1,000+ budget projects only from now
+3. 5-star reviews are your international currency — always request after delivery
+4. Raise international rate to $75/hr — your reviews and portfolio justify it
+Day
+69
+Enterprise delivery
+ Phase 3
+Focus: Enterprise project complete. Largest single payment.
+1. Deliver enterprise client project — fully tested, documented, trained
+2. Present with data: workflows automated, time saved per week, cost reduced monthly
+3. Collect final payment — likely ■1-3L in one single transaction
+4. Request enterprise testimonial + written permission to use as case study
+ MILESTONE: Enterprise project delivered
+Day
+70
+Enterprise case study
+ Phase 3
+Focus: Enterprise case study is your most powerful sales asset.
+1. Write detailed enterprise case study: industry, problem, solution, specific ROI
+2. Include numbers: workflows automated, hours saved per week, cost saved per month
+3. Post on LinkedIn + GitHub + portfolio page — all three simultaneously
+4. This case study will attract 3-5 more enterprise inquiries within 2 weeks
+Day
+71
+Second enterprise lead
+ Phase 3
+Focus: One enterprise case study attracts the next enterprise client.
+1. Follow up all enterprise-level contacts with the published case study PDF
+2. New enterprise leads from LinkedIn post — respond within 1 hour of any inquiry
+3. Discovery call with 2 new enterprise prospects this week
+4. Build second enterprise pipeline for Phase 4 — plant seeds now
+Day
+72
+Month 3 retainer collection
+ Phase 3
+Focus: Retainers are now a significant and reliable monthly income.
+1. Collect month 3 from all long-term retainer clients — standard collection
+2. Monthly base income from retainers alone: ■1,00,000-1,50,000 recurring
+3. This income comes in automatically every month — real passive income built
+4. Confirm month 4 renewals while collecting month 3 — always lock forward
+
+
+--- PAGE 44 ---
+Day
+73
+Product line finalized
+ Phase 3
+Focus: 8 products, 15 clients, 1 enterprise deal. Full agency.
+1. Document your complete product line: 8 bots + AI agent + enterprise package
+2. Pricing clearly defined for every tier — no ambiguity in any pitch
+3. Every sales conversation becomes: Which product fits your exact need?
+4. Post product line on LinkedIn — attracts specific targeted inbound inquiries
+Day
+74
+Second enterprise close
+ Phase 3
+Focus: Second enterprise deal = ■1.5-3L more revenue.
+1. Push second enterprise prospect to close — use enterprise 1 ROI data as proof
+2. Quote confidently based on proven results from first enterprise delivery
+3. Enterprise 2 build starts immediately if signed — no delay
+4. Two enterprise clients = ■3-6L from this high-value tier alone
+Day
+75
+Phase 3 complete
+ Phase 3
+Focus: 15+ clients, 2 enterprise deals, ■10-12L earned.
+1. Phase 3 review: clients, revenue, retainers, Upwork income, enterprise deals
+2. Must have: 15 clients delivered, 2 enterprise deals completed, ■9-11L earned
+3. Write Phase 4 plan: Days 76-90 — final push to ■15L target
+4. Post LinkedIn: Phase 3 complete milestone — honest numbers and key lessons
+ MILESTONE: Phase 3 complete — ■9–11L earned
+
+
+--- PAGE 45 ---
+Phase 4: Retainer Machine (Days 76–90)
+Day
+76
+Phase 4 — retainer machine
+ Phase 4
+Focus: Final 15 days. Close, collect, lock recurring income.
+1. No new product builds in Phase 4 — only close, deliver, and collect
+2. Target: ■15L total in 15 days from existing pipeline + all collections
+3. All outstanding projects: delivery must complete by Day 85 maximum
+4. All outstanding payments: must be fully collected by Day 88 maximum
+Day
+77
+Enterprise 2 delivery
+ Phase 4
+Focus: Second enterprise delivered — collect largest payment.
+1. Deliver enterprise 2 — complete, tested, trained client team fully
+2. Collect final payment: likely ■1-3L in one single transaction
+3. Request case study permission and written testimonial same day
+4. Push enterprise 2 to monthly maintenance retainer: ■25,000-40,000/month
+Day
+78
+All retainers confirmed
+ Phase 4
+Focus: Monthly recurring income locked for month 4 and beyond.
+1. Confirm all active retainers for month 4 continuation — call each client
+2. Retainer total: ■1,00,000-1,50,000/month — this income outlives the 90 days
+3. Any retainer client wanting to cancel: retention call immediately today
+4. This monthly base is your financial foundation for the next 12 months
+ MILESTONE: ■1–1.5L/month recurring income locked
+Day
+79
+Collection sprint
+ Phase 4
+Focus: All work done — collect every outstanding payment now.
+1. Call every client with outstanding balance — collect today or get exact payment date
+2. Invoice every completed project immediately on completion — same day policy
+3. Offer 5% discount for immediate payment on hesitant clients — speed matters
+4. Target: collect ■2L+ in outstanding payments this week alone
+
+
+--- PAGE 46 ---
+Day
+80
+Gap calculation
+ Phase 4
+Focus: ■15L minus earned = gap. Close the gap with specific deals.
+1. Revenue audit: exact total earned so far across all income streams
+2. Gap = ■15L minus actual earned — write this number on paper
+3. Identify 1-2 specific named deals that close the exact identified gap
+4. Put 100% of remaining days on those specific identified deals only
+ MILESTONE: Revenue gap calculation
+Day
+81
+New enterprise close
+ Phase 4
+Focus: Enterprise pipeline: close one more if gap requires it.
+1. If gap requires it: push new enterprise prospect to close this week
+2. Enterprise 3 could close ■1.5-3L of the remaining gap alone
+3. Discovery + proposal + close in 3 days is possible if prospect is warm
+4. Alternative: close 3-4 more SMB clients at new premium pricing
+Day
+82
+Final outreach
+ Phase 4
+Focus: Plant seeds for month 4 business beyond Day 90.
+1. 20 outreach messages — these build future pipeline beyond the sprint
+2. They become month 4 clients who pay after Day 90 — long-term thinking
+3. Your reputation is established — outreach conversion rate is now 30-40%
+4. Post LinkedIn: Accepting new automation clients for next intake batch
+Day
+83
+Upwork final contracts
+ Phase 4
+Focus: Upwork income: $1,500+ total across all contracts.
+1. Deliver all active Upwork contracts — on time, above expectations
+2. Collect 5-star reviews from every delivered Upwork contract
+3. Total Upwork income target: $1,500+ equivalent to ■1.2L+
+4. Apply to 2 more $500+ Upwork jobs for post-sprint pipeline
+Day
+84
+All deliveries complete
+ Phase 4
+Focus: Nothing undelivered after today — clean slate.
+1. Every active project: delivered or in final 10% of completion
+
+
+--- PAGE 47 ---
+2. Send final invoice for every completed delivery — same day as delivery
+3. Follow up every sent invoice with a phone call the same day
+4. Week target: collect ■2L+ in outstanding payments from all sources
+Day
+85
+Portfolio finalization
+ Phase 4
+Focus: Your track record is your future sales machine for years.
+1. Complete portfolio: 15+ client case studies anonymized, all 8 products, testimonials
+2. Notion or simple website: clean, professional, loads fast on mobile
+3. GitHub: all workflow templates organized, documented, and publicly accessible
+4. This portfolio generates inbound leads for the next 12 months automatically
+Day
+86
+■14L checkpoint
+ Phase 4
+Focus: Should be ■13-14L by now — check honestly.
+1. Revenue count: must be ■13-14L total by today to hit ■15L target by Day 90
+2. If gap is under ■1L: one single deal closes it — identify and pursue immediately
+3. If gap is ■2L+: emergency close mode — every warm lead contacted today
+4. Collect all outstanding retainer payments + project balances today
+ MILESTONE: ■13–14L Day 86 target
+Day
+87
+Sprint story post
+ Phase 4
+Focus: Your LinkedIn story is your lifetime portfolio piece.
+1. Write comprehensive LinkedIn post: 87-day automation agency complete story
+2. Include: products built, clients served, exact income earned, key lessons
+3. Minimum 1,000 words — this is your professional legacy post on LinkedIn
+4. This post will define your career and attract clients for years ahead
+Day
+88
+All collections done
+ Phase 4
+Focus: Delivered = collected. No exceptions on this day.
+1. Every rupee of delivered work must be collected by end of today
+2. Final collection calls — offer incentive for same-day full payment
+3. Update total: should be at or above ■15L after today's collections
+4. Any remaining gap: identify the specific deal and close it today
+
+
+--- PAGE 48 ---
+Day
+89
+Month 4 planning
+ Phase 4
+Focus: 90-day sprint ends but the business continues growing.
+1. Plan month 4: target ■5L/month from retainers + new clients + Upwork
+2. Your agency is established — the sprint created a real sustainable business
+3. New monthly targets: 4 new clients + 15+ retainers active + $2,000 Upwork
+4. Write your month 4 detailed plan tonight while momentum is high
+Day
+90
+Day 90 — agency complete
+ Phase 4
+Focus: You built an automation agency from zero in 90 days.
+1. Final count: total revenue from Track B across all income streams honestly
+2. Document everything: clients served, products built, revenue, key lessons
+3. Post final LinkedIn update: the complete automation agency 90-day journey
+4. The business continues — Day 91 and beyond is just month 4 of your agency
+ MILESTONE: Track B — 90 days complete

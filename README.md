@@ -14,6 +14,21 @@ This repository is intentionally structured like a product foundation, not a not
 - Exports shift-level PDF quality reports.
 - Supports demo data seeding when no trained model/camera is available yet.
 
+## Screenshots
+
+Project screenshots can be added under:
+
+```text
+screenshots/
+```
+
+Recommended screenshots:
+
+- Streamlit dashboard at `http://127.0.0.1:8501`
+- FastAPI Swagger docs at `http://127.0.0.1:8000/docs`
+- API status response at `http://127.0.0.1:8000/status`
+- Model validation or inference output
+
 ## Quick Start
 
 ```powershell

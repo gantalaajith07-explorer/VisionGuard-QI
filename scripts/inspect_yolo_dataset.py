@@ -6,6 +6,8 @@ from pathlib import Path
 
 import yaml
 
+from app.utils.dataset_paths import resolve_dataset_root
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Inspect a YOLO dataset split and label distribution.")
@@ -14,7 +16,7 @@ def main() -> None:
 
     data_path = Path(args.data)
     config = yaml.safe_load(data_path.read_text(encoding="utf-8"))
-    root = (data_path.parent / config["path"]).resolve()
+    root = resolve_dataset_root(data_path)
     names = {int(k): v for k, v in config["names"].items()}
 
     print(f"Dataset root: {root}")

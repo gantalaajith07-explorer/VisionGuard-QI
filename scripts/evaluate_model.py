@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.detection.model_loader import load_yolo_model
+from app.utils.dataset_paths import resolved_dataset_yaml
 
 
 def main() -> None:
@@ -17,7 +18,8 @@ def main() -> None:
     args = parser.parse_args()
 
     model = load_yolo_model(args.model)
-    metrics = model.val(data=args.data, imgsz=args.imgsz)
+    data_yaml = resolved_dataset_yaml(args.data)
+    metrics = model.val(data=str(data_yaml), imgsz=args.imgsz)
     results = getattr(metrics, "results_dict", {})
     print("Evaluation metrics")
     for key in ("metrics/precision(B)", "metrics/recall(B)", "metrics/mAP50(B)", "metrics/mAP50-95(B)"):

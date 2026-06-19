@@ -6,6 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.utils.dataset_paths import resolved_dataset_yaml
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train a YOLOv8 defect detection model.")
@@ -27,9 +29,10 @@ def main() -> None:
     except ImportError as exc:
         raise RuntimeError("Ultralytics is not installed. Install dependencies with: pip install -r requirements.txt") from exc
 
+    data_yaml = resolved_dataset_yaml(args.data)
     model = YOLO(args.base)
     result = model.train(
-        data=args.data,
+        data=str(data_yaml),
         epochs=args.epochs,
         imgsz=args.imgsz,
         project=args.project,

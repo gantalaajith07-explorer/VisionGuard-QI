@@ -12,7 +12,7 @@ from app.utils.config import load_config
 
 def main() -> None:
     config = load_config()
-    report = collect_health(config.database_path)
+    report = collect_health(config.database_path, model_path=config.model_path)
     print(json.dumps(report.to_dict(), indent=2))
 
 

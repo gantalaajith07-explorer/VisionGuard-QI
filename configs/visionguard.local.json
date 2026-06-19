@@ -23,6 +23,11 @@
     "port": 1883,
     "topic": "visionguard/detections"
   },
+  "api_security": {
+    "enabled": false,
+    "api_key": "",
+    "header_name": "X-VisionGuard-API-Key"
+  },
   "email": {
     "enabled": false,
     "smtp_host": "",

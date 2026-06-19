@@ -4,6 +4,12 @@ VisionGuard QI is an industrial production-line quality inspection foundation bu
 
 This repository is intentionally structured like a product foundation, not a notebook demo.
 
+## Builder's Note
+
+I built this as part of my 100-day industrial AI sprint to understand how computer vision becomes a usable production-line system. AI tools helped accelerate scaffolding and documentation, but the important engineering work here is the system design, model training, validation flow, local testing, screenshots, and production-readiness review.
+
+Current project grade: **7/10 public-dataset prototype**. It is ready to showcase as a serious pilot foundation, but factory-grade approval still requires real target-line images, camera calibration, long-run stability testing, and site-specific false-positive/false-negative review.
+
 ## What It Does
 
 - Runs YOLOv8 inference on images, videos, webcams, or Raspberry Pi camera feeds.
@@ -28,6 +34,20 @@ Recommended screenshots:
 - FastAPI Swagger docs at `http://127.0.0.1:8000/docs`
 - API status response at `http://127.0.0.1:8000/status`
 - Model validation or inference output
+
+## Industry Readiness
+
+- Model evidence: [docs/training_run_steel_v1_cpu.md](docs/training_run_steel_v1_cpu.md)
+- Industry readiness report: [docs/industry_readiness_report.md](docs/industry_readiness_report.md)
+- Security hardening: [docs/security_hardening.md](docs/security_hardening.md)
+- Production checklist: [docs/production_readiness.md](docs/production_readiness.md)
+- Study guide: [docs/study_guide.md](docs/study_guide.md)
+
+Run the local production-readiness gate:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\production_check.py
+```
 
 ## Quick Start
 
@@ -58,6 +78,14 @@ uvicorn app.api.main:app --reload --port 8000
 ```
 
 Open API docs at `http://localhost:8000/docs`.
+
+For deployment, enable API-key protection before exposing the API:
+
+```powershell
+$env:VISIONGUARD_API_KEY_ENABLED="true"
+$env:VISIONGUARD_API_KEY="replace-with-a-long-random-key"
+.\.venv\Scripts\python.exe -m uvicorn app.api.main:app --host 0.0.0.0 --port 8000
+```
 
 ## Using A Trained Model
 

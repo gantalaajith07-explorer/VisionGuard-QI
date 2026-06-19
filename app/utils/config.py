@@ -32,6 +32,13 @@ class EmailConfig:
 
 
 @dataclass(frozen=True)
+class ApiSecurityConfig:
+    enabled: bool = False
+    api_key: str = ""
+    header_name: str = "X-VisionGuard-API-Key"
+
+
+@dataclass(frozen=True)
 class AppConfig:
     product_name: str = "VisionGuard QI"
     environment: str = "local"
@@ -55,6 +62,7 @@ class AppConfig:
     )
     mqtt: MqttConfig = field(default_factory=MqttConfig)
     email: EmailConfig = field(default_factory=EmailConfig)
+    api_security: ApiSecurityConfig = field(default_factory=ApiSecurityConfig)
 
 
 def _bool(value: Any, default: bool = False) -> bool:
@@ -74,6 +82,7 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
     raw = _load_json(path)
     mqtt_raw = raw.get("mqtt", {})
     email_raw = raw.get("email", {})
+    api_security_raw = raw.get("api_security", {})
 
     model_path = Path(os.getenv("VISIONGUARD_MODEL_PATH", raw.get("model_path", DEFAULT_MODEL_PATH)))
     database_path = Path(os.getenv("VISIONGUARD_DATABASE_PATH", raw.get("database_path", DEFAULT_DATABASE_PATH)))
@@ -105,6 +114,14 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
             password=os.getenv("VISIONGUARD_SMTP_PASSWORD", email_raw.get("password", "")),
             from_addr=os.getenv("VISIONGUARD_EMAIL_FROM", email_raw.get("from_addr", "")),
             to_addr=os.getenv("VISIONGUARD_EMAIL_TO", email_raw.get("to_addr", "")),
+        ),
+        api_security=ApiSecurityConfig(
+            enabled=_bool(os.getenv("VISIONGUARD_API_KEY_ENABLED", api_security_raw.get("enabled")), False),
+            api_key=os.getenv("VISIONGUARD_API_KEY", api_security_raw.get("api_key", "")),
+            header_name=os.getenv(
+                "VISIONGUARD_API_KEY_HEADER",
+                api_security_raw.get("header_name", "X-VisionGuard-API-Key"),
+            ),
         ),
     )
 

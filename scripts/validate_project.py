@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
-RUFF = ROOT / ".venv" / "Scripts" / "ruff.exe"
+LOCAL_PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
+PYTHON = LOCAL_PYTHON if LOCAL_PYTHON.exists() else Path(sys.executable)
 
 
 def run(command: list[str]) -> None:
@@ -31,10 +32,10 @@ def main() -> None:
     args = parser.parse_args()
 
     if not PYTHON.exists():
-        raise FileNotFoundError(f"Virtual environment Python not found: {PYTHON}")
+        raise FileNotFoundError(f"Python executable not found: {PYTHON}")
 
-    run([str(PYTHON), "-m", "pytest", "-q", "-o", "cache_dir=data\\pytest_cache"])
-    run([str(RUFF), "check", "app", "scripts", "tests"])
+    run([str(PYTHON), "-m", "pytest", "-q", "-p", "no:cacheprovider"])
+    run([str(PYTHON), "-m", "ruff", "check", "app", "scripts", "tests"])
     run([str(PYTHON), "scripts\\inspect_yolo_dataset.py", "--data", "configs\\datasets\\steel_neu_gc10.yaml"])
     run([str(PYTHON), "scripts\\health_check.py"])
 

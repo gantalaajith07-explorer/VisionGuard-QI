@@ -1,4 +1,4 @@
-path: C:/Users/Ajith/Documents/Codex/2026-05-21/we-are-starting-a-new-project/data/external/steel-surface-defect-detection-dataset/NEU-DET+GC10-DET
+path: data/external/steel-surface-defect-detection-dataset/NEU-DET+GC10-DET
 train: images/train
 val: images/val
 test: images/test
